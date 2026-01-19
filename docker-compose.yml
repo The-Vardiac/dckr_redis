@@ -1,0 +1,17 @@
+services:
+  redis:
+    image: redis:8.4.0
+    container_name: redis-8.4.0-cnt
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_dckr_data:/data
+    networks:
+      - sandbox-net
+
+networks:
+  sandbox-net:
+    external: true
+
+volumes:
+  redis_dckr_data:
